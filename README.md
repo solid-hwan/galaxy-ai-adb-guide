@@ -48,7 +48,7 @@ AI가 폰을 다루는 일은 전부 adb로 이루어집니다. 윈도우에서 
 | 파일 | 용도 |
 |---|---|
 | [CLAUDE.md](CLAUDE.md) | 클로드 코드가 이 폴더에서 자동으로 읽는 공통 규칙(결제 금지·전송 전 확인·통화 중 멈춤 등). 고치지 않아도 된다 |
-| [templates/CLAUDE.local.md](templates/CLAUDE.local.md) | 폰이 2대 이상일 때 내 폰 시리얼을 적어 두는 개인 파일 예시(Git에 안 올라감) |
+| [templates/CLAUDE.local.md](templates/CLAUDE.local.md) | 폰이 2대 이상일 때 내 폰 시리얼을 적어 두는 개인 파일의 예시. 고치지 말고 맨 위에 `CLAUDE.local.md`로 복사해 쓴다(그 사본만 Git에 안 올라감) |
 | [.claude/settings.json](.claude/settings.json) | 윈도우에서 `/sdcard/…` 같은 폰 경로가 깨지지 않게 하는 설정 |
 | [.claude/skills/](.claude/skills/) | 클로드 코드 스킬 3종: 연결 점검(`phone-check`), 사진 가져오기(`phone-photos`), 폰 상태 리포트(`phone-report`) |
 | [scripts/check-setup.ps1](scripts/check-setup.ps1) | 윈도우 설치 상태 점검 |
@@ -76,7 +76,7 @@ AI가 폰을 다루는 일은 전부 adb로 이루어집니다. 윈도우에서 
    ```
 
    Git이 없으면 저장소 페이지에서 **Code → Download ZIP**으로 받아 풀고, 안쪽에 생긴 `galaxy-ai-adb-guide-main` 폴더의 이름을 `phone-ai`로 바꿔 홈 폴더(맥 `~`, 윈도우 `C:\Users\내이름`)에 둡니다.
-3. 폰 연결: 개발자 모드 → USB 디버깅 → 케이블 연결 → 폰의 허용 창에서 「허용」([연결 문서](docs/04-연결-USB-무선-원격.md) 1~3절).
+3. 폰 연결: 개발자 모드 → USB 디버깅 → 케이블 연결 → `adb devices -l` 실행 → 폰에 뜬 허용 창에서 「허용」 → `adb devices -l`을 다시 실행해 `device` 확인([연결 문서](docs/04-연결-USB-무선-원격.md) 1~3절).
 4. 점검: 맥은 `cd ~/phone-ai` 다음 `bash scripts/check-setup.sh`, 윈도우는 `cd $HOME\phone-ai` 다음 `powershell -ExecutionPolicy Bypass -File scripts\check-setup.ps1`. 마지막 줄이 `[완료]`가 될 때까지 위 단계를 고칩니다.
 5. 같은 폴더에서 `claude`를 실행하고 「폰 연결 점검해줘」라고 말합니다. 표가 나오면 「오늘 사진 가져와」로 사진을 PC에 옮겨 봅니다.
 

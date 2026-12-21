@@ -39,10 +39,12 @@ Check-Tool 'node' @('--version') $false 'mobile-mcp를 쓸 때만: winget instal
 Write-Host ""
 Write-Host "== 연결된 폰 =="
 $ready = 0
+$total = 0
 if (-not $adb) {
     Write-Host "adb가 없어 폰을 확인할 수 없습니다."
 } else {
     $lines = @(& adb devices | Select-Object -Skip 1 | Where-Object { $_.Trim() -ne '' })
+    $total = $lines.Count
     if ($lines.Count -eq 0) {
         Write-Host "연결된 폰이 없습니다. 확인할 것:"
         Write-Host " 1) 데이터 전송이 되는 케이블인지(충전 전용 아닌지)"
@@ -61,7 +63,7 @@ if (-not $adb) {
                 $v = & adb -s $serial shell getprop ro.build.version.release
                 if ($m) { $model = ([string]$m).Trim() }
                 if ($v) { $ver = ([string]$v).Trim() }
-                if ($model -eq '') {
+                if ($model -eq '' -or $ver -eq '') {
                     Write-Host ("[오류] {0} 연결 ({1}): 목록에는 있지만 조회가 안 됩니다. 연결을 다시 하세요." -f $kind, $serial)
                 } else {
                     $ready++
@@ -87,8 +89,8 @@ if ($fail) {
     Write-Host "[미완료] 위의 [없음]·[오류]·[대기] 줄을 해결한 뒤 다시 실행하세요."
     exit 1
 }
-if ($ready -ge 2) {
-    Write-Host ("[안내] 사용할 수 있는 연결이 {0}개입니다(같은 폰이 USB와 무선으로 겹쳐 보여도 2개). 클로드 코드에 어느 폰인지 알려 주거나 CLAUDE.local.md에 시리얼을 적어 두세요." -f $ready)
+if ($total -ge 2) {
+    Write-Host ("[안내] 목록이 {0}줄입니다(같은 폰이 USB와 무선으로 겹쳐 보여도 2줄). 이때 -s 없이 치는 adb 명령은 「more than one device」로 실패하므로 -s 시리얼을 붙입니다. 클로드 코드는 규칙에 따라 시리얼을 붙이며, 폰이 2대 이상이면 CLAUDE.local.md에 시리얼을 적어 두면 편합니다." -f $total)
 }
 Write-Host "[완료] 준비됐습니다. 이 폴더에서 claude를 실행하고 「폰 연결 점검해줘」라고 말해 보세요."
 exit 0

@@ -35,6 +35,7 @@ check node 선택 "mobile-mcp를 쓸 때만: brew install node" --version
 echo
 echo "== 연결된 폰 =="
 ready=0
+total=0
 if [ "$adb_ok" -ne 0 ]; then
   echo "adb가 없어 폰을 확인할 수 없습니다."
 else
@@ -42,13 +43,14 @@ else
   while IFS= read -r line; do
     [ -z "$(echo "$line" | tr -d '[:space:]')" ] && continue
     found=1
+    total=$((total + 1))
     serial=$(echo "$line" | awk '{print $1}'); state=$(echo "$line" | awk '{print $2}')
     case "$serial" in *:*|*_adb-tls-connect*) kind=무선 ;; *) kind=USB ;; esac
     case "$state" in
       device)
         model=$(adb -s "$serial" shell getprop ro.product.model </dev/null 2>/dev/null | tr -d '\r')
         ver=$(adb -s "$serial" shell getprop ro.build.version.release </dev/null 2>/dev/null | tr -d '\r')
-        if [ -z "$model" ]; then
+        if [ -z "$model" ] || [ -z "$ver" ]; then
           echo "[오류] $kind 연결 ($serial): 목록에는 있지만 조회가 안 됩니다. 연결을 다시 하세요."
         else
           ready=$((ready + 1))
@@ -77,8 +79,8 @@ if [ "$fail" -ne 0 ]; then
   echo "[미완료] 위의 [없음]·[오류]·[대기] 줄을 해결한 뒤 다시 실행하세요."
   exit 1
 fi
-if [ "$ready" -ge 2 ]; then
-  echo "[안내] 사용할 수 있는 연결이 ${ready}개입니다(같은 폰이 USB와 무선으로 겹쳐 보여도 2개). 클로드 코드에 어느 폰인지 알려 주거나 CLAUDE.local.md에 시리얼을 적어 두세요."
+if [ "$total" -ge 2 ]; then
+  echo "[안내] 목록이 ${total}줄입니다(같은 폰이 USB와 무선으로 겹쳐 보여도 2줄). 이때 -s 없이 치는 adb 명령은 「more than one device」로 실패하므로 -s 시리얼을 붙입니다. 클로드 코드는 규칙에 따라 시리얼을 붙이며, 폰이 2대 이상이면 CLAUDE.local.md에 시리얼을 적어 두면 편합니다."
 fi
 echo "[완료] 준비됐습니다. 이 폴더에서 claude를 실행하고 「폰 연결 점검해줘」라고 말해 보세요."
 exit 0
