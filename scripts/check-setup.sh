@@ -80,7 +80,7 @@ if [ "$fail" -ne 0 ]; then
   exit 1
 fi
 if [ "$total" -ge 2 ]; then
-  echo "[안내] 목록이 ${total}줄입니다(같은 폰이 USB와 무선으로 겹쳐 보여도 2줄). 이때 -s 없이 치는 adb 명령은 「more than one device」로 실패하므로 -s 시리얼을 붙입니다. 클로드 코드는 규칙에 따라 시리얼을 붙이며, 폰이 2대 이상이면 CLAUDE.local.md에 시리얼을 적어 두면 편합니다."
+  echo "[안내] 목록이 ${total}줄입니다(같은 폰이 USB와 무선으로 겹쳐 보여도 2줄). 이때 -s 없이 치는 adb 명령은 「more than one device」로 실패하므로 -s 시리얼을 붙입니다(ANDROID_SERIAL을 정해 두면 예외). 클로드 코드는 규칙에 따라 시리얼을 붙이며, 폰이 2대 이상이면 CLAUDE.local.md에 시리얼을 적어 두면 편합니다."
 fi
 echo "[완료] 준비됐습니다. 이 폴더에서 claude를 실행하고 「폰 연결 점검해줘」라고 말해 보세요."
 exit 0

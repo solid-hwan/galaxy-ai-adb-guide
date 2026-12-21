@@ -5,7 +5,7 @@
 ## 폰 찾기
 - 작업을 시작할 때 `adb devices -l`로 연결을 확인한다(사람이 없는 예약 실행은 허용 목록에 맞춰 `adb devices`). 상태가 `device`인 줄만 쓸 수 있는 폰이다. `device` 줄이 하나도 없으면(빈 목록, `unauthorized`·`offline`뿐) 멈추고 [문제 해결](docs/07-문제해결.md)의 해당 항목을 안내한다.
 - 목록 전체가 한 줄이고 그 줄이 `device`이면 `-s` 없이 실행한다.
-- 목록이 두 줄 이상이면(`offline`·`unauthorized`·`emulator-5554`가 섞였거나 같은 폰이 USB와 무선으로 함께 잡혀도) `-s` 없는 명령은 「more than one device」로 실패한다. `device` 줄이 하나면 그 시리얼을, 둘 이상이면 `CLAUDE.local.md`에 적힌 시리얼을 쓰거나 사용자에게 어느 폰인지 묻는다(같은 폰이 겹치면 USB 시리얼). 정한 `-s 시리얼`을 그 작업의 모든 adb 명령에 똑같이 붙인다.
+- 목록이 두 줄 이상이면(`offline`·`unauthorized`·`emulator-5554`가 섞였거나 같은 폰이 USB와 무선으로 함께 잡혀도) `-s` 없는 명령은 「more than one device」로 실패한다(환경 변수 `ANDROID_SERIAL`로 폰을 정해 둔 예약 실행은 예외). `device` 줄이 하나면 그 시리얼을, 둘 이상이면 `CLAUDE.local.md`에 적힌 시리얼을 쓰거나 사용자에게 어느 폰인지 묻는다(같은 폰이 겹치면 USB 시리얼). 정한 `-s 시리얼`을 그 작업의 모든 adb 명령에 똑같이 붙인다.
 
 ## 저장 위치
 - 폰에서 가져온 파일: `photos/날짜/`, `files/날짜/`

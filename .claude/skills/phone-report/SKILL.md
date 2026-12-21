@@ -7,7 +7,7 @@ description: 폰 배터리·저장공간·큰 폴더·오래 안 쓴 앱을 점�
 
 1. `adb devices`로 연결을 확인한다. 상태가 `device`인 줄이 없으면(빈 목록·`unauthorized`·`offline`) 그 사실만 기록하고 끝낸다.
    - 목록 전체가 한 줄이고 `device`이면 **`-s`를 붙이지 않고** 아래 명령을 글자 그대로 쓴다(예약 실행의 허용 목록이 이 명령 모양 그대로만 허락한다).
-   - 목록이 두 줄 이상이면(`offline`·`unauthorized`가 섞인 경우 포함) `adb shell dumpsys battery`를 한 번 실행해 본다. 결과가 나오면 환경 변수 `ANDROID_SERIAL`로 폰이 정해진 것이니 그대로 진행한다. 「more than one device」 오류가 나면, 대화 중이면 사용자에게 어느 폰인지 묻고 `-s 시리얼`을 붙여 진행하고, 사람이 없는 예약 실행이면 「폰을 정해야 한다(ANDROID_SERIAL)」고 기록한 뒤 끝낸다.
+   - 목록이 두 줄 이상이면(`offline`·`unauthorized`가 섞인 경우 포함) `adb shell dumpsys battery`를 한 번 실행해 본다. 결과가 나오면 환경 변수 `ANDROID_SERIAL`로 폰이 정해진 것이니 그대로 진행한다. 「more than one device」 오류가 나면, 대화 중이면 `device` 줄이 하나일 때 그 시리얼을, 둘 이상일 때 사용자에게 어느 폰인지 물어 `-s 시리얼`을 붙여 진행하고, 사람이 없는 예약 실행이면 「폰을 정해야 한다(ANDROID_SERIAL)」고 기록한 뒤 끝낸다.
 2. 조회(읽기 전용, 아래 명령 모양 그대로):
    - 배터리: `adb shell dumpsys battery`(level, temperature÷10, status)
    - 저장공간: `adb shell df -h /data`
