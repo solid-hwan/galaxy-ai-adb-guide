@@ -1,0 +1,5 @@
+{
+  "env": {
+    "MSYS_NO_PATHCONV": "1"
+  }
+}
