@@ -1,0 +1,13 @@
+# 폰에서 가져온 개인 자료는 저장소에 올리지 않는다
+photos/
+files/
+shots/
+logs/
+backup/
+*.png
+*.jpg
+*.jpeg
+*.heic
+*.mp4
+settings_backup.txt
+CLAUDE.local.md
