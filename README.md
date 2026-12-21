@@ -4,7 +4,9 @@
 
 ## 한 줄 요약
 
-**scrcpy를 설치하고(안에 adb가 들어 있음), 클로드 코드를 설치하고, 폰 박스에 들어 있던 케이블로 한 번 연결합니다.** 그다음부터는 무선으로도 쓸 수 있습니다.
+**adb와 scrcpy를 설치하고, 클로드 코드를 설치하고, 폰 박스에 들어 있던 케이블로 한 번 연결합니다.** 그다음부터는 무선으로도 쓸 수 있습니다.
+
+윈도우는 PowerShell에서 `winget install --exact Genymobile.scrcpy` 한 줄이면 scrcpy와 adb가 함께 설치됩니다(윈도우용 scrcpy에 adb가 들어 있다). 맥은 Homebrew로 `android-platform-tools`(adb)와 `scrcpy`를 함께 설치합니다. 명령은 2026-12-21 실제 갤럭시에서 실행해 확인했고, 레시피별 통과·부분·미확인은 [검증 결과](docs/10-실기기-검증-결과.md)에 표시했습니다.
 
 ## adb와 scrcpy, 무엇이 다른가
 
@@ -12,9 +14,9 @@
 |---|---|---|
 | 정체 | 컴퓨터와 폰을 잇는 **통로**(명령 전달) | 그 통로 위에서 폰 화면을 PC 창에 띄우는 **화면 프로그램** |
 | 쓰는 주체 | **AI**(클로드 코드가 명령을 보냄) | **사람**(마우스·키보드로 조작) |
-| AI 자동화에 필요한가 | 필수 | 선택(지켜보기·한글 직접 입력·막힌 곳 대신 누르기) |
+| AI 자동화에 필요한가 | 필수 | 선택(지켜보기·막힌 곳 대신 누르기) |
 
-AI가 폰을 다루는 일은 전부 adb로 이루어집니다. scrcpy를 권하는 이유는 설치 파일 하나에 adb가 함께 들어 있어 편하기 때문입니다. 자세한 비교는 [원리 문서](docs/01-원리-adb와-scrcpy.md)에 있습니다.
+AI가 폰을 다루는 일은 전부 adb로 이루어집니다. 윈도우에서 scrcpy를 권하는 이유는 설치 파일 하나에 adb가 함께 들어 있어 편하기 때문입니다. 자세한 비교는 [원리 문서](docs/01-원리-adb와-scrcpy.md)에 있습니다.
 
 ## 준비물
 
@@ -22,7 +24,7 @@ AI가 폰을 다루는 일은 전부 adb로 이루어집니다. scrcpy를 권하
 |---|---|
 | 안드로이드 폰 | 갤럭시 기준. 무선 연결은 안드로이드 11 이상 |
 | 컴퓨터 | 윈도우 10(1809) 이상 또는 macOS 13 이상 |
-| USB 케이블 | **데이터 전송이 되는 케이블.** 노트북에 C 포트가 있으면 C to C, A 포트만 있으면 C to A. 폰 박스에 든 케이블이 가장 확실하다. 처음 연결할 때만 꼭 필요하다 |
+| USB 케이블 | **데이터 전송이 되는 케이블.** 노트북에 C 포트가 있으면 C to C, A 포트만 있으면 C to A. 폰 박스에 든 케이블이 가장 확실하다. 처음 연결할 때 권장한다(안드로이드 11 이상은 케이블 없이 무선 페어링으로도 시작할 수 있다) |
 | 클로드 코드 | Claude 유료 요금제(Pro 이상) 계정 |
 
 ## 문서 순서
@@ -38,6 +40,8 @@ AI가 폰을 다루는 일은 전부 adb로 이루어집니다. scrcpy를 권하
 | 6 | [문제 해결](docs/07-문제해결.md) | 증상별 원인과 조치 |
 | 7 | [안전 수칙](docs/08-안전수칙.md) | 결제·개인정보·연결 정리 |
 | 참고 | [아이폰은?](docs/09-아이폰은.md) | adb가 없는 아이폰의 대안 |
+| 확인 | [실기기 검증 결과](docs/10-실기기-검증-결과.md) | 명령·레시피를 실제 갤럭시에서 실행한 결과표(통과·부분·미확인) |
+| 부록 | [명령어 사전과 용어](docs/11-명령어-사전-용어.md) | 자주 쓰는 명령과 용어 정리 |
 
 ## 바로 쓰는 파일
 
@@ -48,17 +52,32 @@ AI가 폰을 다루는 일은 전부 adb로 이루어집니다. scrcpy를 권하
 | [scripts/check-setup.ps1](scripts/check-setup.ps1) | 윈도우 설치 상태 점검 |
 | [scripts/check-setup.sh](scripts/check-setup.sh) | 맥·리눅스 설치 상태 점검 |
 
-이 저장소를 폰 작업 폴더로 그대로 쓰면 스킬과 규칙이 바로 적용됩니다.
+이 저장소를 폰 작업 폴더로 그대로 쓰면 스킬과 규칙이 바로 적용됩니다. 순서는 받기 → 규칙 파일 복사 → 폰 연결 → 점검 스크립트 → `claude`입니다. 자세한 설명은 설치 문서([윈도우](docs/02-설치-윈도우.md), [맥](docs/03-설치-맥.md))에 있습니다.
+
+맥:
 
 ```bash
-git clone <이 저장소 주소> phone-ai
+git clone https://github.com/solid-hwan/galaxy-ai-adb-guide phone-ai
 cd phone-ai
-cp templates/CLAUDE.md ./CLAUDE.md   # 내 폰 정보로 고쳐 쓴다
+cp templates/CLAUDE.md ./CLAUDE.md
+bash scripts/check-setup.sh
 claude
 ```
 
+윈도우 PowerShell:
+
+```powershell
+git clone https://github.com/solid-hwan/galaxy-ai-adb-guide phone-ai
+cd phone-ai
+Copy-Item templates\CLAUDE.md .\CLAUDE.md
+powershell -ExecutionPolicy Bypass -File scripts\check-setup.ps1
+claude
+```
+
+Git이 없으면 저장소 페이지에서 **Code → Download ZIP**으로 받아 풀고 그 폴더에서 셋째 줄부터 실행합니다. 복사한 `CLAUDE.md`에 내 폰 정보를 적습니다. 이 파일은 `.gitignore`에 들어 있어 Git에 올라가지 않습니다.
+
 ## 기준과 출처
 
-- 확인 기준: 갤럭시 S23 Ultra(One UI 9, 안드로이드 17), scrcpy v5.1(2026-12-11 배포), 2026-12 시점 클로드 코드 공식 설치 문서.
+- 확인 기준: 갤럭시 S23 Ultra(One UI 9, 안드로이드 17)에서 2026-12-21 실기기 시험, scrcpy 5.0.1(winget)·5.1(GitHub), 2026-12 시점 클로드 코드 공식 설치 문서.
 - 참고 자료: 윤자동 『폰으로 하던 일 AI한테 넘기는 법』(2026-12), [scrcpy](https://github.com/Genymobile/scrcpy), [Android 개발자 문서 adb](https://developer.android.com/tools/adb), [클로드 코드 설치 문서](https://code.claude.com/docs/en/setup). 이 저장소 문서는 직접 작성했으며 위 자료의 문장을 옮기지 않았다.
 - 메뉴 이름과 위치는 기기·One UI 버전에 따라 다를 수 있다. 안 보이면 설정 맨 위 검색창에 메뉴 이름을 넣는다.

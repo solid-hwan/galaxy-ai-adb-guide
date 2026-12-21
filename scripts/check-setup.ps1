@@ -34,7 +34,7 @@ if (-not $lines) {
     Write-Host "연결된 폰이 없습니다. 확인할 것:"
     Write-Host " 1) 데이터 전송이 되는 케이블인지(충전 전용 아닌지)"
     Write-Host " 2) 폰 잠금을 풀고 「USB 디버깅 허용」 창을 눌렀는지"
-    Write-Host " 3) 개발자 옵션의 USB 디버깅이 켜져 있는지(회색이면 보안 위험 자동 차단 끄기)"
+    Write-Host " 3) 개발자 옵션의 USB 디버깅이 켜져 있는지(회색이면 보안 위험 자동 차단 확인, 회사 관리 폰이면 담당자에게 문의)"
     Write-Host " 4) 그래도 안 되면 삼성 USB 드라이버 설치"
     exit 1
 }
@@ -45,8 +45,8 @@ foreach ($line in $lines) {
         'device' {
             $model = (& adb -s $serial shell getprop ro.product.model).Trim()
             $ver = (& adb -s $serial shell getprop ro.build.version.release).Trim()
-            $kind = if ($serial -match ':') { '무선' } else { 'USB' }
-            Write-Host ("[OK]   {0} / 안드로이드 {1} / {2} 연결" -f $model, $ver, $kind)
+            $kind = if ($serial -match ':' -or $serial -match '_adb-tls-connect') { '무선' } else { 'USB' }
+            Write-Host ("[OK]   {0} / 안드로이드 {1} / {2} 연결 ({3})" -f $model, $ver, $kind, $serial)
         }
         'unauthorized' { Write-Host "[대기] 폰 화면의 「USB 디버깅 허용」 창에서 허용을 누르세요." }
         'offline'      { Write-Host "[오류] offline: 케이블을 다시 꽂거나 'adb kill-server' 후 재시도하세요." }

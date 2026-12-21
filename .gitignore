@@ -11,3 +11,7 @@ backup/
 *.mp4
 settings_backup.txt
 CLAUDE.local.md
+tmp/
+# 내 폰 정보를 적은 규칙 파일과 화면 구조 파일
+/CLAUDE.md
+ui.xml

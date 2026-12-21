@@ -5,17 +5,21 @@ description: 폰 배터리·저장공간·큰 폴더·오래 안 쓴 앱을 점�
 
 # 폰 상태 리포트
 
-1. `adb devices`로 연결을 확인한다.
-2. 조회(읽기 전용):
-   - 배터리: `dumpsys battery`(level, temperature÷10, status)
-   - 저장공간: `df -h /data`
-   - 큰 폴더 5개: `adb shell "du -sh /sdcard/* 2>/dev/null | sort -rh | head -5"`
-   - 내가 설치한 앱 수: `pm list packages -3 | wc -l`
-   - 오래 안 쓴 앱: `dumpsys usagestats`에서 패키지별 마지막 사용 시각, 60일 이상 미사용 목록
+1. `adb devices`로 연결을 확인한다. 연결이 없으면 그 사실만 기록하고 끝낸다.
+   - 한 대만 보이면 **`-s`를 붙이지 않고** 아래 명령을 글자 그대로 쓴다(예약 실행의 허용 목록이 이 명령 모양 그대로만 허락한다).
+   - 두 줄 이상 보이면 `adb shell dumpsys battery`를 한 번 실행해 본다. 결과가 나오면 환경 변수 `ANDROID_SERIAL`로 폰이 정해진 것이니 그대로 진행한다. 「more than one device」 오류가 나면, 대화 중이면 사용자에게 어느 폰인지 묻고 `-s 시리얼`을 붙여 진행하고, 사람이 없는 예약 실행이면 「폰을 정해야 한다(ANDROID_SERIAL)」고 기록한 뒤 끝낸다.
+2. 조회(읽기 전용, 아래 명령 모양 그대로):
+   - 배터리: `adb shell dumpsys battery`(level, temperature÷10, status)
+   - 저장공간: `adb shell df -h /data`
+   - 큰 폴더 5개: `adb shell "du -sk /sdcard/*/ 2>/dev/null | sort -rn | head -n 5"`(KB 숫자, 폰 안에서 정렬하므로 윈도우에서도 같다. 폰의 sort는 `-h`가 없으니 `-rn`을 쓴다) 후 GB로 환산한다
+   - 내가 설치한 앱 수: `adb shell pm list packages -3 --user 0`의 줄 수(보안 폴더 오류 줄을 피하려고 `--user 0`)
+   - 오래 안 쓴 앱: `adb shell dumpsys usagestats`에는 같은 앱이 기간별로 여러 번 나온다. 앱마다 **가장 최근** `lastTimeUsed`를 골라 판단한다. 결과는 세 묶음으로 나눠 센다: 60일 넘게 안 쓴 앱 / 사용 기록이 없는 앱(1970년, 판단 불가) / 최근 사용. 기록 없음을 「안 쓴 앱」에 합치지 않는다
 3. `logs/YYYY-MM-DD-report.md`에 표로 저장하고 요약을 보고한다.
 4. 문제로 보이는 것(저장공간 90% 이상, 배터리 고온, 큰 폴더)을 한 줄씩 짚는다.
 
 ## 지킬 것
+- 리포트에 시리얼 번호·IP는 쓰지 않는다(「USB 연결 1대」처럼만 적는다).
+- 계산용 임시 파일은 작업 폴더의 `tmp/` 안에만 만들고 끝날 때 지운다(작업 폴더 밖은 삭제 권한이 없을 수 있다).
 - 앱 삭제·파일 삭제는 하지 않는다. 후보 목록만 보여 주고, 지울지는 사용자가 정한다.
 - 앱별 저장공간 수치는 늦게 갱신될 수 있으니 정리 판단 전 설정 화면 값을 확인하라고 덧붙인다.
 - 삼성·통신사 기본 앱은 후보에서 표시만 하고 삭제 권유는 하지 않는다.
