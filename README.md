@@ -83,3 +83,7 @@ AI가 폰을 다루는 일은 전부 adb로 이루어집니다. 윈도우에서 
 - 확인 기준: 갤럭시 S23 Ultra(One UI 9, 안드로이드 17)에서 2026-12-21 실기기 시험, scrcpy 5.0.1(winget)·5.1(GitHub), 2026-12 시점 클로드 코드 공식 설치 문서.
 - 참고 자료: 윤자동 『폰으로 하던 일 AI한테 넘기는 법』(2026-12), [scrcpy](https://github.com/Genymobile/scrcpy), [Android 개발자 문서 adb](https://developer.android.com/tools/adb), [클로드 코드 설치 문서](https://code.claude.com/docs/en/setup). 이 저장소 문서는 직접 작성했으며 위 자료의 문장을 옮기지 않았다.
 - 메뉴 이름과 위치는 기기·One UI 버전에 따라 다를 수 있다. 안 보이면 설정 맨 위 검색창에 메뉴 이름을 넣는다.
+
+## 라이선스
+
+[MIT 라이선스](LICENSE)입니다. 저작권·라이선스 표시를 남기면 누구나 쓰고, 고치고, 다시 배포할 수 있습니다. scrcpy와 adb 등 함께 쓰는 도구는 각 도구의 라이선스를 따릅니다.
